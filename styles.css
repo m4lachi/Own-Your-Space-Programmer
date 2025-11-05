@@ -1,0 +1,265 @@
+/* ===============================================
+   Programming Portfolio — Blackboard Edition
+   Theme: TextMate Blackboard inspired
+   Fonts: Fira Code (headings/buttons), VT323 (body)
+   =============================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=VT323&display=swap');
+
+:root {
+  --bg: #0C1021;          /* deep blackboard */
+  --bg-2: #111527;        /* panel */
+  --ink: #F8F8F8;         /* bright text */
+  --muted: #AEAEAE;       /* subtle gray */
+  --primary: #1248dc;     /* sky blue for links */
+  --accent: #ff2600;      /* orange (function) */
+  --keyword: #FBDE2D;     /* yellow (keyword) */
+  --string: #61CE3C;      /* green (string) */
+  --constant: #D8FA3C;    /* lime */
+  --type: #8DA6CE;        /* soft indigo */
+  --comment: #AEAEAE;     /* gray comments */
+  --highlight: #173891;   /* selection blue */
+  --border: #222;         /* soft border */
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  background: radial-gradient(1000px 600px at 20% 0%, #0C1021 0%, #080A15 80%, #050710 100%);
+  color: var(--ink);
+}
+
+body {
+  font-family: 'VT323', monospace;
+  font-size: 20px;
+  line-height: 1.6;
+  text-shadow: 0 1px 0 rgba(0,0,0,0.3);
+}
+
+/* Subtle scanlines */
+.scanlines {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255,255,255,0.02),
+    rgba(255,255,255,0.02) 1px,
+    transparent 3px,
+    transparent 4px
+  );
+  opacity: 0.15;
+  z-index: 1;
+}
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(6px);
+  background: rgba(12,16,33,0.8);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 0;
+}
+
+.header-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 20px;
+}
+
+.title {
+  font-family: 'Fira Code', monospace;
+  font-size: 24px;
+  letter-spacing: 1px;
+  color: var(--accent);
+  text-shadow: 0 0 8px var(--accent);
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.site-nav a {
+  font-family: 'Fira Code', monospace;
+  font-size: 13px;
+  margin-left: 14px;
+  color: var(--primary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.site-nav a:hover {
+  color: var(--keyword);
+  text-shadow: 0 0 10px var(--keyword);
+}
+
+/* Hero */
+.hero {
+  margin-top: 30px;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.glow {
+  font-family: 'Fira Code', monospace;
+  color: var(--string);
+  text-shadow: 0 0 10px rgba(97,206,60,0.7), 0 0 20px rgba(97,206,60,0.5);
+  font-size: 30px;
+}
+
+.lead {
+  color: var(--ink);
+  opacity: 0.9;
+  margin: 16px 0 22px;
+}
+
+.cta-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Avatar */
+.hero-avatar {
+  display: grid;
+  place-items: center;
+}
+
+.avatar-frame {
+  width: 160px;
+  height: 160px;
+  background: #080C1A;
+  border: 3px solid var(--string);
+  box-shadow: 0 0 15px rgba(97,206,60,0.4), inset 0 0 10px rgba(12,16,33,0.5);
+}
+.avatar-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Pixel Card */
+.pixel-card {
+  background: linear-gradient(180deg, #0E1228 0%, #080B1C 100%);
+  border: 2px solid var(--border);
+  padding: 16px 20px;
+  margin: 18px auto;
+  border-radius: 4px;
+  box-shadow: 0 0 12px rgba(148,191,243,0.2);
+}
+
+.section-title {
+  font-family: 'Fira Code', monospace;
+  color: var(--keyword);
+  font-weight: 600;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.about-list {
+  margin-top: 8px;
+  padding-left: 18px;
+  color: var(--comment);
+}
+
+/* Projects */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.project-card {
+  background: var(--bg-2);
+  border: 2px solid var(--border);
+  padding: 12px;
+  transition: transform 0.2s ease;
+  box-shadow: 0 0 8px rgba(8, 4, 28, 0.2);
+}
+.project-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 14px rgba(0, 17, 255, 0.5);
+}
+
+.project-title {
+  color: var(--accent);
+  font-family: 'Fira Code', monospace;
+  font-size: 16px;
+  text-shadow: 0 0 8px var(--accent);
+}
+
+.project-desc {
+  color: var(--muted);
+  margin: 8px 0;
+}
+
+.tag {
+  background: #10142A;
+  border: 1px solid var(--primary);
+  color: var(--primary);
+  font-family: 'Fira Code', monospace;
+  font-size: 12px;
+  padding: 4px 6px;
+  border-radius: 3px;
+  text-transform: uppercase;
+}
+
+/* Skills */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+}
+.chip {
+  background: #10142A;
+  border: 1px solid var(--string);
+  color: var(--string);
+  padding: 8px 10px;
+  text-align: center;
+  font-family: 'Fira Code', monospace;
+  border-radius: 3px;
+  text-shadow: 0 0 6px rgba(97,206,60,0.4);
+}
+
+/* Buttons */
+.btn {
+  font-family: 'Fira Code', monospace;
+  font-size: 13px;
+  padding: 10px 14px;
+  border: 2px solid var(--primary);
+  background: #10142A;
+  color: var(--primary);
+  text-decoration: none;
+  transition: all 0.2s ease;
+  box-shadow: 0 0 6px rgba(148,191,243,0.3);
+}
+.btn:hover {
+  background: rgba(69, 83, 235, 0.5);
+  color: #0C1021;
+  box-shadow: 0 0 12px rgba(0, 17, 255, 0.5)
+}
+
+/* Footer */
+.site-footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 16px;
+  margin-top: 20px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .title { font-size: 20px; }
+}
